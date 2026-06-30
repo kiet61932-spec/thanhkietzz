@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Chính - Đề Thi Kết Thúc HP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f8f9fa; color: #333; padding: 40px 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    h1 { text-align: center; margin-bottom: 10px; color: #2c3e50; font-size: 28px; }
+    p.subtitle { text-align: center; color: #7f8c8d; margin-bottom: 30px; }
+    
+    /* Menu Navigation Styles */
+    .menu-list { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+    .menu-item a { 
+      display: flex; 
+      align-items: center; 
+      padding: 18px 20px; 
+      background: #f1f3f5; 
+      color: #2e3a4e; 
+      text-decoration: none; 
+      border-radius: 8px; 
+      font-weight: 600; 
+      font-size: 16px; 
+      border-left: 5px solid #3498db; 
+      transition: all 0.2s ease; 
+    }
+    .menu-item a:hover { 
+      background: #e8ecef; 
+      transform: translateX(5px); 
+      border-left-color: #2ecc71; 
+    }
+    .menu-item a span { margin-right: 15px; color: #95a5a6; font-family: monospace; }
+    
+    footer { text-align: center; margin-top: 40px; font-size: 13px; color: #bdc3c7; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Hệ Thống Bài Thi Học Phần</h1>
+    <p class="subtitle">Mã lớp học: LTW LT HK3 253INT440701</p>
+    
+    <nav>
+      <ul class="menu-list">
+        <li class="menu-item">
+          <a href="thanhkiet.docxt.docx"><span>a)</span> Link dẫn đến trang Trả lời Lý thuyết (Phần 1)</a>
+        </li>
+        <li class="menu-item">
+          <a href="baitap18.png"><span>b)</span> Kết quả Bài tập 18 (Danh sách sản phẩm & Tìm kiếm)</a>
+        </li>
+        <li class="menu-item">
+          <a href="img6.jpg"><span>c)</span> Kết quả Bài tập 19 (Form Đăng ký & Validate)</a>
+        </li>
+        <li class="menu-item">
+          <a href="about.html"><span>d)</span> Trang thông tin Điểm danh & Link Deploy</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <footer>Sinh viên thực hiện bài thi kết thúc học phần © 2026</footer>
+
+</body>
+</html>

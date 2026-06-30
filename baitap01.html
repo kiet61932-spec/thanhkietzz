@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách Sản phẩm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { padding: 20px; background-color: #f4f4f9; }
+    .search-container { max-width: 600px; margin: 0 auto 20px; display: flex; gap: 10px; }
+    .search-container input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+    
+    /* Responsive Grid Layout */
+    .product-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+      gap: 20px; 
+      max-width: 1200px; 
+      margin: 0 auto; 
+    }
+    .product-card { background: white; border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .product-card img { max-width: 100%; height: 150px; object-fit: cover; margin-bottom: 10px; }
+    .product-card h3 { font-size: 18px; color: #333; margin-bottom: 8px; }
+    .product-card p { color: #e74c3c; font-weight: bold; }
+    
+    .error-message { text-align: center; color: #e74c3c; font-size: 18px; grid-column: 1 / -1; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm cần tìm...">
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+
+  <script>
+    // Mảng dữ liệu chứa ít nhất 5 sản phẩm
+    const products = [
+      { id: 1, name: "iPhone 15 Pro Max", price: "29.990.000đ", img: "https://picsum.photos/200/150?random=1" },
+      { id: 2, name: "Samsung Galaxy S24 Ultra", price: "27.490.000đ", img: "https://picsum.photos/200/150?random=2" },
+      { id: 3, name: "MacBook Air M3", price: "26.990.000đ", img: "https://picsum.photos/200/150?random=3" },
+      { id: 4, name: "Sony WH-1000XM5", price: "6.490.000đ", img: "https://picsum.photos/200/150?random=4" },
+      { id: 5, name: "iPad Pro M2", price: "21.190.000đ", img: "https://picsum.photos/200/150?random=5" }
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    // Hàm render danh sách sản phẩm
+    function renderProducts(list) {
+      productGrid.innerHTML = "";
+      if (list.length === 0) {
+        productGrid.innerHTML = `<div class="error-message">Không tìm thấy sản phẩm phù hợp!</div>`;
+        return;
+      }
+      list.forEach(prod => {
+        productGrid.innerHTML += `
+          <div class="product-card">
+            <img src="${prod.img}" alt="${prod.name}">
+            <h3>${prod.name}</h3>
+            <p>${prod.price}</p>
+          </div>
+        `;
+      });
+    }
+
+    // Xử lý sự kiện Tìm kiếm (Không phân biệt hoa thường)
+    searchInput.addEventListener('input', (e) => {
+      // Cách xử lý an toàn: Chuyển đổi text thô từ DOM để tránh HTML Injection
+      const keyword = e.target.value.trim().toLowerCase(); 
+      
+      const filtered = products.filter(prod => 
+        prod.name.toLowerCase().includes(keyword)
+      );
+      renderProducts(filtered);
+    });
+
+    // Khởi tạo hiển thị ban đầu
+    renderProducts(products);
+  </script>
+</body>
+</html>
